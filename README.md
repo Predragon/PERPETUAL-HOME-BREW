@@ -15,7 +15,7 @@ The repo needs two Actions secrets: `CLOUDFLARE_API_TOKEN` (with Cloudflare Page
 To deploy by hand without GitHub:
 
 ```bash
-rm -rf /tmp/phb && mkdir /tmp/phb
-git archive HEAD index.html sw.js manifest.webmanifest fonts icons | tar -x -C /tmp/phb
-npx wrangler pages deploy /tmp/phb --project-name perpetual-home-brew --branch main
+scripts/deploy.sh
 ```
+
+It deploys the last commit (not uncommitted changes) and stamps `sw.js` with its hash, like the workflow. It reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the environment, or from `~/.secrets`.
